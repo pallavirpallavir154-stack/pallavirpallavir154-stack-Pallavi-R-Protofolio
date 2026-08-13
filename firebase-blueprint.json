@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "Hero": {
+      "title": "Hero Content",
+      "description": "Hero section content and rotating titles",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "roles": { "type": "array", "description": "Rotating job titles" },
+        "bio": { "type": "string", "maxLength": 500 },
+        "primaryCtaText": { "type": "string", "maxLength": 50 },
+        "secondaryCtaText": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "roles"]
+    },
+    "About": {
+      "title": "About Content",
+      "description": "About section narrative and highlights",
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string", "maxLength": 2000 },
+        "focusAreas": { "type": "array" },
+        "highlights": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "Project": {
+      "title": "Project Item",
+      "description": "Portfolio project item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "shortDescription": { "type": "string", "maxLength": 300 },
+        "fullDescription": { "type": "string", "maxLength": 3000 },
+        "category": { "type": "string", "maxLength": 50 },
+        "technologies": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "liveDemoUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "myRole": { "type": "string", "maxLength": 100 },
+        "keyFeatures": { "type": "array" },
+        "challenges": { "type": "string", "maxLength": 1000 },
+        "solution": { "type": "string", "maxLength": 1000 },
+        "results": { "type": "string", "maxLength": 1000 },
+        "displayOrder": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "shortDescription", "status"]
+    },
+    "Certification": {
+      "title": "Certification Item",
+      "description": "Professional certificate item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "issuingOrganization": { "type": "string", "maxLength": 150 },
+        "date": { "type": "string", "maxLength": 50 },
+        "credentialId": { "type": "string", "maxLength": 100 },
+        "credentialUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "issuingOrganization", "status"]
+    },
+    "Course": {
+      "title": "Course Item",
+      "description": "Completed course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "provider": { "type": "string", "maxLength": 100 },
+        "completionDate": { "type": "string", "maxLength": 50 },
+        "duration": { "type": "string", "maxLength": 50 },
+        "skillsLearned": { "type": "array" },
+        "description": { "type": "string", "maxLength": 500 },
+        "credentialUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "provider", "status"]
+    },
+    "Skill": {
+      "title": "Skill Item",
+      "description": "Technical skill entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 50 },
+        "proficiency": { "type": "number" },
+        "icon": { "type": "string", "maxLength": 50 },
+        "featured": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "category"]
+    },
+    "Hackathon": {
+      "title": "Hackathon Item",
+      "description": "Hackathon entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "platform": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 50 },
+        "role": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "technologies": { "type": "array" },
+        "projectUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "platform", "status"]
+    },
+    "Achievement": {
+      "title": "Achievement Item",
+      "description": "Honors and accomplishments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "date": { "type": "string", "maxLength": 50 },
+        "issuer": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "status"]
+    },
+    "CurrentlyExploring": {
+      "title": "Currently Exploring Item",
+      "description": "Active learning and exploration topics",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "maxLength": 1000 },
+        "tags": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "VideoConfig": {
+      "title": "Video Configuration",
+      "description": "Hero video display configuration",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["aiAvatar", "personalVideo", "hide"] },
+        "personalVideoUrl": { "type": "string", "maxLength": 500 },
+        "avatarVideoUrl": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "SocialLinks": {
+      "title": "Social Links",
+      "description": "Social media links and contact details",
+      "type": "object",
+      "properties": {
+        "github": { "type": "string", "maxLength": 200 },
+        "linkedin": { "type": "string", "maxLength": 200 },
+        "instagram": { "type": "string", "maxLength": 200 },
+        "instagramUsername": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "leetcode": { "type": "string", "maxLength": 200 },
+        "hackerrank": { "type": "string", "maxLength": 200 },
+        "twitter": { "type": "string", "maxLength": 200 },
+        "youtube": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "ResumePrivate": {
+      "title": "Private Resume Metadata",
+      "description": "Private resume file reference and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fileName": { "type": "string", "maxLength": 100 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "fileSize": { "type": "number" },
+        "uploadedAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/hero/main": { "schema": "Hero", "description": "Hero section document" },
+    "/about/main": { "schema": "About", "description": "About section document" },
+    "/projects/{projectId}": { "schema": "Project", "description": "Projects collection" },
+    "/certifications/{certId}": { "schema": "Certification", "description": "Certifications collection" },
+    "/courses/{courseId}": { "schema": "Course", "description": "Courses collection" },
+    "/skills/{skillId}": { "schema": "Skill", "description": "Skills collection" },
+    "/hackathons/{hackathonId}": { "schema": "Hackathon", "description": "Hackathons collection" },
+    "/achievements/{achievementId}": { "schema": "Achievement", "description": "Achievements collection" },
+    "/currentlyExploring/main": { "schema": "CurrentlyExploring", "description": "Currently exploring document" },
+    "/videoConfig/main": { "schema": "VideoConfig", "description": "Video configuration" },
+    "/socialLinks/main": { "schema": "SocialLinks", "description": "Social links document" },
+    "/admin_private/resumes/{resumeId}": { "schema": "ResumePrivate", "description": "Strictly private admin resume records" }
+  }
+}
